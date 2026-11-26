@@ -1,0 +1,104 @@
+
+/* =================================
+   SUNSHINE CENTER - GLOBAL STYLES
+================================= */
+
+:root {
+    --primary-color: #142850;
+    --secondary-color: #FDC700;
+    --white-color: #FFFFFF;
+    --text-color: #333333;
+    --background-color: #FFFFFF;
+
+    --container-width: 1200px;
+}
+
+/* Reset CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Manrope", Arial, sans-serif;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Container */
+.container {
+    width: min(100% - 40px, var(--container-width));
+    margin-inline: auto;
+}
+
+/* =================================
+   COMMON SECTION STYLES
+================================= */
+
+.section-label {
+    display: inline-block;
+
+    color: #A17B00;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+}
+
+.about-divider {
+    width: 65px;
+    height: 4px;
+
+    background: var(--secondary-color);
+
+    margin: 25px 0;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Prevent section headings from hiding behind sticky header */
+section[id] {
+    scroll-margin-top: 90px;
+}
+
+/* Subtle hover interaction for cards */
+.program-value-card,
+.director-card,
+.schedule-day-content {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.program-value-card:hover,
+.director-card:hover,
+.schedule-day-content:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(20, 40, 80, 0.1);
+}
