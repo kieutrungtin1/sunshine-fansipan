@@ -87,14 +87,16 @@
     list-style: none;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-contact a {
     color: rgba(255, 255, 255, 0.65);
     font-size: 14px;
     text-decoration: none;
     transition: color 0.2s;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-contact a:hover {
     color: var(--secondary-color);
 }
 

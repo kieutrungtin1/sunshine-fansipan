@@ -610,3 +610,58 @@
         width: 155px;
     }
 }
+
+/* =========================
+   ACTIVITIES RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .activities-section {
+        padding: 75px 0;
+    }
+
+    .activities-header {
+        margin-bottom: 35px;
+    }
+
+    .activities-filters {
+        gap: 8px;
+        margin-bottom: 30px;
+    }
+
+    .activity-filter {
+        padding: 9px 18px;
+        font-size: 13px;
+    }
+
+    .activities-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .activity-content {
+        padding: 22px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .activities-header h2 {
+        font-size: 34px;
+    }
+
+    .activities-header p {
+        font-size: 14px;
+    }
+
+    .activity-content h3 {
+        font-size: 19px;
+    }
+
+    .activity-content {
+        padding: 18px;
+    }
+
+}
