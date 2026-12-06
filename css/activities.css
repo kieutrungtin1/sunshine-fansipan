@@ -449,9 +449,12 @@
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
 }
 
-.journey-video-dialog video {
+.journey-video-dialog video,
+.journey-video-frame {
     display: block;
     width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
     max-height: calc(100vh - 48px);
     max-height: calc(100svh - 48px);
     border-radius: 8px;

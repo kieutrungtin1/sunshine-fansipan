@@ -68,19 +68,15 @@ document.addEventListener("DOMContentLoaded", () => {
     // JOURNEY VIDEO MODAL
     const journeyVideoTriggers = document.querySelectorAll(".journey-video-trigger");
     const journeyVideoDialog = document.getElementById("journeyVideoDialog");
-    const journeyVideo = journeyVideoDialog.querySelector("video");
+    const journeyVideoFrame = journeyVideoDialog.querySelector(".journey-video-frame");
     const journeyVideoClose = journeyVideoDialog.querySelector(".journey-video-close");
     let activeJourneyTrigger = null;
 
     journeyVideoTriggers.forEach(trigger => {
         trigger.addEventListener("click", () => {
             activeJourneyTrigger = trigger;
+            journeyVideoFrame.src = journeyVideoFrame.dataset.src;
             journeyVideoDialog.showModal();
-            journeyVideo.play().catch(error => {
-                if (error.name !== "NotAllowedError") {
-                    console.error("Could not play the journey video.", error);
-                }
-            });
         });
     });
 
@@ -95,8 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     journeyVideoDialog.addEventListener("close", () => {
-        journeyVideo.pause();
-        journeyVideo.currentTime = 0;
+        journeyVideoFrame.src = "";
         if (activeJourneyTrigger) {
             activeJourneyTrigger.focus();
         }
