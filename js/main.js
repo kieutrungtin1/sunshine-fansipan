@@ -25,34 +25,45 @@ document.addEventListener("DOMContentLoaded", () => {
     const menuToggle = document.getElementById("menuToggle");
     const nav = document.getElementById("nav");
 
-    menuToggle.addEventListener("click", () => {
+    if (menuToggle && nav) {
+        menuToggle.setAttribute("type", "button");
 
-        nav.classList.toggle("active");
-
-        const isOpen = nav.classList.contains("active");
-
-        menuToggle.innerHTML = isOpen
-            ? '<i class="fa-solid fa-xmark"></i>'
-            : '<i class="fa-solid fa-bars"></i>';
-
-        menuToggle.setAttribute("aria-expanded", isOpen);
-
-    });
-
-
-    // CLOSE MENU AFTER CLICKING LINK
-    document.querySelectorAll(".nav-link").forEach(link => {
-
-        link.addEventListener("click", () => {
+        const closeMobileMenu = () => {
             nav.classList.remove("active");
-
-            menuToggle.innerHTML =
-                '<i class="fa-solid fa-bars"></i>';
-
+            menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
             menuToggle.setAttribute("aria-expanded", "false");
+        };
+
+        menuToggle.addEventListener("click", event => {
+            event.stopPropagation();
+            const isOpen = nav.classList.toggle("active");
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
         });
 
-    });
+        document.addEventListener("click", event => {
+            if (nav.classList.contains("active")
+                && !nav.contains(event.target)
+                && !menuToggle.contains(event.target)) {
+                closeMobileMenu();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && nav.classList.contains("active")) {
+                closeMobileMenu();
+                menuToggle.focus();
+            }
+        });
+
+        document.querySelectorAll(".nav-link").forEach(link => {
+            link.addEventListener("click", closeMobileMenu);
+        });
+    }
 
     // JOURNEY VIDEO MODAL
     const journeyVideoTriggers = document.querySelectorAll(".journey-video-trigger");
