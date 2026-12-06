@@ -77,7 +77,7 @@
     display: grid;
     grid-template-columns: 72px 1fr;
     gap: 28px;
-    margin-bottom: 45px;
+    margin-bottom: 20px;
 }
 
 .schedule-day:last-child {
@@ -108,7 +108,7 @@
 /* Day content */
 
 .schedule-day-content {
-    padding: 32px;
+    padding: 24px 28px;
     background: #fff;
     border: 1px solid #e8edf4;
     border-radius: 18px;
@@ -116,8 +116,41 @@
 }
 
 .schedule-day-heading {
-    padding-bottom: 24px;
+    position: relative;
+    padding-right: 42px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.schedule-day-heading::-webkit-details-marker {
+    display: none;
+}
+
+.schedule-day-heading::after {
+    content: "+";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f2f5fa;
+    color: var(--primary-color);
+    font-size: 21px;
+    font-weight: 500;
+    transform: translateY(-50%);
+}
+
+.schedule-day-content[open] > .schedule-day-heading {
+    padding-bottom: 20px;
     border-bottom: 1px solid #edf0f5;
+}
+
+.schedule-day-content[open] > .schedule-day-heading::after {
+    content: "−";
 }
 
 .schedule-day-label {

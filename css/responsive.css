@@ -113,6 +113,283 @@
         min-height: 650px;
     }
 
+    /* ==================================================
+       MOBILE UI PASS - ALL PAGE SECTIONS
+    ================================================== */
+
+    @media (max-width: 768px) {
+        body {
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: min(calc(100% - 32px), 1200px);
+        }
+
+        .header-container {
+            height: 72px;
+        }
+
+        .logo-image {
+            width: 42px;
+            height: 42px;
+        }
+
+        .logo-title {
+            font-size: 14px;
+        }
+
+        .logo-subtitle {
+            font-size: 8px;
+            letter-spacing: 1.8px;
+        }
+
+        .nav {
+            top: 72px;
+            max-height: calc(100svh - 88px);
+            overflow-y: auto;
+        }
+
+        .hero {
+            min-height: 620px;
+            height: auto;
+            max-height: none;
+        }
+
+        .hero-content {
+            padding: 130px 0 180px;
+        }
+
+        .hero-bottom {
+            left: 16px;
+            right: 16px;
+            width: auto;
+        }
+
+        .hero-bottom-item {
+            width: auto;
+        }
+
+        .about-grid,
+        .director-grid,
+        .program-feature,
+        .contact-layout,
+        .footer-main {
+            min-width: 0;
+        }
+
+        .schedule-timeline {
+            max-width: 100%;
+        }
+
+        .schedule-day-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .schedule-day-label {
+            text-align: left;
+        }
+
+        .journey-intro {
+            margin-bottom: 36px;
+        }
+
+        .journey-eyebrow {
+            margin-bottom: 12px;
+        }
+
+        .journey-intro h2 {
+            font-size: clamp(32px, 10vw, 42px);
+            line-height: 1.08;
+            letter-spacing: -1px;
+        }
+
+        .journey-intro-description {
+            max-width: 100%;
+        }
+
+        .intro-line {
+            height: 48px;
+        }
+
+        .journey-film {
+            max-width: 100%;
+            margin: 35px auto 0;
+        }
+
+        .journey-video-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .journey-video-card {
+            border-radius: 10px;
+        }
+
+        .journey-video-card-main {
+            min-height: 0;
+            height: 360px;
+        }
+
+        .journey-video-side {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: repeat(2, 150px);
+            gap: 12px;
+        }
+
+        .journey-video-side .journey-video-card {
+            min-height: 0;
+            height: 150px;
+        }
+
+        .journey-video-card-wide {
+            height: 220px;
+        }
+
+        .journey-video-play {
+            width: 46px;
+            height: 46px;
+        }
+
+        .journey-video-card-main .journey-video-play {
+            width: 58px;
+            height: 58px;
+        }
+
+        .journey-video-card-content {
+            padding: 10px;
+        }
+
+        .journey-video-card-main .journey-video-card-content {
+            padding: 20px;
+        }
+
+        .journey-video-card-main .journey-video-card-content strong {
+            font-size: 20px;
+        }
+
+        .journey-video-side .journey-video-card-content strong {
+            font-size: 12px;
+        }
+
+        .journey-video-side .journey-video-card-content small {
+            display: none;
+        }
+
+        .journey-video-card-wide .journey-video-card-content {
+            padding: 16px;
+        }
+
+        .journey-video-dialog {
+            width: calc(100% - 24px);
+        }
+
+        .journey-video-close {
+            top: -48px;
+            right: 0;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            width: calc(100% - 28px);
+        }
+
+        .hero-title {
+            font-size: 39px;
+        }
+
+        .hero-slogan {
+            font-size: 15px;
+        }
+
+        .hero-description {
+            max-width: 100%;
+        }
+
+        .hero-bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .hero-bottom-item:last-child {
+            grid-column: 1 / -1;
+        }
+
+        .about-title,
+        .director-heading,
+        .program-title,
+        .schedule-header h2,
+        .contact-header h2 {
+            overflow-wrap: anywhere;
+        }
+
+        .schedule-day {
+            grid-template-columns: 42px minmax(0, 1fr);
+        }
+
+        .schedule-day-content {
+            min-width: 0;
+        }
+
+        .schedule-activity {
+            min-width: 0;
+        }
+
+        .contact-detail {
+            align-items: flex-start;
+        }
+
+        .contact-detail p,
+        .contact-detail span,
+        .footer-contact li,
+        .footer-brand p {
+            overflow-wrap: anywhere;
+        }
+
+        .footer-bottom {
+            width: 100%;
+        }
+
+        .back-to-top {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .journey-video-card-main {
+            height: 280px;
+        }
+
+        .journey-video-side {
+            grid-template-rows: repeat(2, 125px);
+        }
+
+        .journey-video-side .journey-video-card {
+            height: 125px;
+        }
+
+        .journey-video-card-wide {
+            height: 180px;
+        }
+
+        .journey-video-duration {
+            top: 7px;
+            left: 7px;
+        }
+
+        .journey-video-card-main .journey-video-card-content {
+            padding: 16px;
+        }
+
+        .journey-video-card-main .journey-video-card-content small {
+            font-size: 10px;
+        }
+    }
+
     .hero-title {
         font-size: 43px;
     }
@@ -443,7 +720,7 @@
     .schedule-day {
         grid-template-columns: 52px 1fr;
         gap: 15px;
-        margin-bottom: 30px;
+        margin-bottom: 16px;
     }
 
     .schedule-day-marker span {
@@ -454,7 +731,7 @@
     }
 
     .schedule-day-content {
-        padding: 22px 18px;
+        padding: 20px 18px;
         border-radius: 14px;
     }
 
@@ -664,4 +941,286 @@
         padding: 18px;
     }
 
+}
+
+/* Extra-small phones: 400 px and below */
+@media (max-width: 400px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: calc(100% - 24px);
+    }
+
+    .header-container {
+        height: 68px;
+    }
+
+    .logo {
+        gap: 7px;
+    }
+
+    .logo-image {
+        width: 38px;
+        height: 38px;
+    }
+
+    .logo-title {
+        font-size: 12px;
+    }
+
+    .logo-subtitle {
+        font-size: 7px;
+        letter-spacing: 1.2px;
+    }
+
+    .nav {
+        top: 68px;
+        left: 12px;
+        right: 12px;
+    }
+
+    .hero {
+        min-height: 590px;
+    }
+
+    .hero-content {
+        padding: 105px 0 170px;
+    }
+
+    .hero-label {
+        margin-bottom: 16px;
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .hero-divider {
+        margin: 18px 0 16px;
+    }
+
+    .hero-slogan {
+        font-size: 14px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+        line-height: 1.65;
+        margin-bottom: 22px;
+    }
+
+    .hero-actions {
+        width: 100%;
+        max-width: none;
+        gap: 10px;
+    }
+
+    .hero-btn {
+        width: 100%;
+        min-height: 48px;
+        padding-inline: 14px;
+        font-size: 13px;
+    }
+
+    .hero-bottom {
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        gap: 8px;
+    }
+
+    .hero-bottom-item {
+        font-size: 9px;
+    }
+
+    .about-grid,
+    .director-grid,
+    .program-feature,
+    .program-values,
+    .program-summary,
+    .contact-layout,
+    .footer-main,
+    .contact-details,
+    .journey-stages,
+    .journey-video-grid,
+    .journey-video-side,
+    .schedule-activity {
+        grid-template-columns: 1fr !important;
+    }
+
+    .about-visual,
+    .director-visual,
+    .program-feature-image,
+    .program-feature-content {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+    }
+
+    .about-image-main,
+    .director-image-frame,
+    .program-feature-image {
+        height: 300px;
+    }
+
+    .about-highlight,
+    .program-image-label {
+        left: 10px;
+        right: 10px;
+        max-width: none;
+    }
+
+    .about-section,
+    .director-section,
+    .program-section,
+    .schedule-section,
+    .activities-section,
+    .contact-section {
+        padding: 48px 0;
+    }
+
+    .section-label,
+    .journey-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .about-title,
+    .director-heading,
+    .program-title,
+    .schedule-header h2,
+    .contact-header h2,
+    .journey-intro h2 {
+        font-size: 29px;
+        letter-spacing: -0.7px;
+    }
+
+    .journey-intro {
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .journey-intro-description {
+        gap: 12px;
+    }
+
+    .journey-intro-description p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .journey-film {
+        margin-top: 28px;
+    }
+
+    .journey-video-trigger {
+        min-height: 210px;
+        aspect-ratio: 16 / 10;
+    }
+
+    .journey-film-copy {
+        padding: 18px 16px;
+    }
+
+    .journey-film-copy h3 {
+        font-size: 21px;
+    }
+
+    .journey-film-copy p {
+        font-size: 12px;
+    }
+
+    .journey-stages-heading {
+        font-size: 21px;
+    }
+
+    .journey-stage-card {
+        grid-template-columns: 1fr;
+    }
+
+    .journey-stage-image {
+        height: 210px;
+        min-height: 210px;
+        aspect-ratio: auto;
+    }
+
+    .journey-stage-copy {
+        padding: 16px;
+    }
+
+    .schedule-day {
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .schedule-timeline::before {
+        left: 17px;
+    }
+
+    .schedule-day-marker span {
+        width: 36px;
+        height: 36px;
+        font-size: 12px;
+    }
+
+    .schedule-day-content {
+        padding: 14px 12px;
+    }
+
+    .schedule-day-heading h3 {
+        padding-right: 32px;
+        font-size: 17px;
+    }
+
+    .schedule-day-heading::after {
+        width: 26px;
+        height: 26px;
+        font-size: 18px;
+    }
+
+    .schedule-activity h4 {
+        font-size: 15px;
+    }
+
+    .schedule-activity p {
+        font-size: 13px;
+    }
+
+    .contact-info,
+    .contact-form-wrapper {
+        padding: 22px 16px;
+    }
+
+    .contact-info h3 {
+        font-size: 28px;
+    }
+
+    .contact-detail {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .contact-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .contact-detail p {
+        font-size: 13px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 16px;
+    }
+
+    .footer-logo img {
+        width: 138px;
+    }
 }

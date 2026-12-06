@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log("Fansipan Sunshine Website initialized!");
 });
 
-
 document.addEventListener("DOMContentLoaded", () => {
 
     // HEADER SCROLL EFFECT
@@ -55,82 +54,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-});
+    // JOURNEY VIDEO MODAL
+    const journeyVideoTriggers = document.querySelectorAll(".journey-video-trigger");
+    const journeyVideoDialog = document.getElementById("journeyVideoDialog");
+    const journeyVideo = journeyVideoDialog.querySelector("video");
+    const journeyVideoClose = journeyVideoDialog.querySelector(".journey-video-close");
+    let activeJourneyTrigger = null;
 
-/* =========================
-   ACTIVITIES FILTER
-========================= */
+    journeyVideoTriggers.forEach(trigger => {
+        trigger.addEventListener("click", () => {
+            activeJourneyTrigger = trigger;
+            journeyVideoDialog.showModal();
+            journeyVideo.play().catch(error => {
+                if (error.name !== "NotAllowedError") {
+                    console.error("Could not play the journey video.", error);
+                }
+            });
+        });
+    });
 
-const activityCards = document.querySelectorAll(".activity-card");
+    journeyVideoClose.addEventListener("click", () => {
+        journeyVideoDialog.close();
+    });
 
-const yearButtons = document.querySelectorAll(".activity-filter");
-
-const typeButtons = document.querySelectorAll(
-    ".activity-type-filter"
-);
-
-let selectedYear = "all";
-let selectedType = "all";
-
-function filterActivities() {
-
-    activityCards.forEach(card => {
-
-        const cardYear = card.dataset.year;
-        const cardType = card.dataset.type;
-
-        const matchYear =
-            selectedYear === "all" ||
-            cardYear === selectedYear;
-
-        const matchType =
-            selectedType === "all" ||
-            cardType === selectedType;
-
-        if (matchYear && matchType) {
-            card.classList.remove("hidden");
-        } else {
-            card.classList.add("hidden");
+    journeyVideoDialog.addEventListener("click", event => {
+        if (event.target === journeyVideoDialog) {
+            journeyVideoDialog.close();
         }
-
     });
 
-}
+    journeyVideoDialog.addEventListener("close", () => {
+        journeyVideo.pause();
+        journeyVideo.currentTime = 0;
+        if (activeJourneyTrigger) {
+            activeJourneyTrigger.focus();
+        }
+    });
 
-// Filter by year
-yearButtons.forEach(button => {
+    // REGISTRATION FORM
+    const registrationForm = document.getElementById("registration-form");
+    const formNotice = document.getElementById("form-notice");
 
-    button.addEventListener("click", function () {
-
-        selectedYear = this.dataset.year;
-
-        yearButtons.forEach(item => {
-            item.classList.remove("active");
+    if (registrationForm) {
+        registrationForm.addEventListener("submit", event => {
+            event.preventDefault();
+            formNotice.textContent = "Cảm ơn bạn đã để lại thông tin. Vui lòng liên hệ Zalo Coach Yến: 0935 626 186.";
+            registrationForm.reset();
         });
-
-        this.classList.add("active");
-
-        filterActivities();
-
-    });
-
-});
-
-// Filter by content type
-typeButtons.forEach(button => {
-
-    button.addEventListener("click", function () {
-
-        selectedType = this.dataset.type;
-
-        typeButtons.forEach(item => {
-            item.classList.remove("active");
-        });
-
-        this.classList.add("active");
-
-        filterActivities();
-
-    });
+    }
 
 });
