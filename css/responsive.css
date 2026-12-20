@@ -1085,7 +1085,6 @@
     .contact-layout,
     .footer-main,
     .contact-details,
-    .journey-stages,
     .journey-video-grid,
     .journey-video-side,
     .schedule-activity {
@@ -1172,24 +1171,6 @@
 
     .journey-film-copy p {
         font-size: 12px;
-    }
-
-    .journey-stages-heading {
-        font-size: 21px;
-    }
-
-    .journey-stage-card {
-        grid-template-columns: 1fr;
-    }
-
-    .journey-stage-image {
-        height: 210px;
-        min-height: 210px;
-        aspect-ratio: auto;
-    }
-
-    .journey-stage-copy {
-        padding: 16px;
     }
 
     .schedule-day {

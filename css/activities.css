@@ -159,7 +159,7 @@
     grid-template-columns: 1.3fr 0.7fr;
     align-items: end;
     gap: 50px;
-    margin-bottom: 85px;
+    margin-bottom: 60px;
 }
 
 .journey-intro-main {
@@ -330,46 +330,30 @@
     letter-spacing: 0.5px;
 }
 
-.journey-stages-heading {
-    margin: 0 0 28px;
+.journey-gallery-heading {
+    margin: 0 0 24px;
     color: var(--primary-color);
     font-size: clamp(24px, 3vw, 32px);
     font-weight: 800;
-    text-align: center;
 }
 
-.journey-stages {
+.journey-gallery {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    gap: 16px;
 }
 
-.journey-stage-card {
-    height: 100%;
-    overflow: hidden;
-    border: 1px solid #e8edf4;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 8px 25px rgba(20, 40, 80, 0.04);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.journey-stage-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 35px rgba(20, 40, 80, 0.12);
-}
-
-.journey-stage-image {
+.journey-gallery-item {
     position: relative;
     aspect-ratio: 4 / 3;
+    margin: 0;
     overflow: hidden;
-    background: #e9edf3;
+    border-radius: 14px;
+    background: #142850;
+    isolation: isolate;
 }
 
-.journey-stage-image img {
+.journey-gallery-item img {
     display: block;
     width: 100%;
     height: 100%;
@@ -377,49 +361,22 @@
     transition: transform 0.5s ease;
 }
 
-.journey-stage-card:hover .journey-stage-image img {
+.journey-gallery-item:hover img {
     transform: scale(1.04);
 }
 
-.journey-stage-image > span {
+.journey-gallery-item figcaption {
     position: absolute;
-    top: 14px;
-    left: 14px;
-    display: grid;
-    width: 38px;
-    height: 38px;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--secondary-color);
-    color: var(--primary-color);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 38px 16px 14px;
+    background: linear-gradient(180deg, transparent, rgba(8, 18, 38, 0.82));
+    color: #fff;
     font-size: 13px;
-    font-weight: 800;
-}
-
-.journey-stage-copy {
-    padding: 20px 22px 24px;
-}
-
-.journey-stage-copy > span {
-    color: #a17b00;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-.journey-stage-copy h4 {
-    margin: 7px 0 8px;
-    color: var(--primary-color);
-    font-size: 18px;
-    font-weight: 800;
-    line-height: 1.35;
-}
-
-.journey-stage-copy p {
-    margin: 0;
-    color: #667085;
-    font-size: 13px;
-    line-height: 1.7;
+    font-weight: 700;
+    line-height: 1.4;
+    pointer-events: none;
 }
 
 .journey-video-dialog {
@@ -517,7 +474,7 @@
         grid-template-columns: 1.2fr 0.8fr;
     }
 
-    .journey-stages {
+    .journey-gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -551,13 +508,6 @@
         margin-top: 18px;
     }
 
-    .journey-stages {
-        gap: 16px;
-    }
-
-    .journey-stage-copy {
-        padding: 18px;
-    }
 }
 
 /* MOBILE */
@@ -588,47 +538,17 @@
         padding: 22px;
     }
 
-    .journey-stages-heading {
-        margin-bottom: 20px;
-        text-align: left;
+    .journey-gallery {
+        gap: 10px;
     }
 
-    .journey-stages {
-        grid-template-columns: 1fr;
-        gap: 14px;
-    }
-
-    .journey-stage-card {
-        display: grid;
-        grid-template-columns: 0.9fr 1.1fr;
-        align-items: center;
+    .journey-gallery-item {
         border-radius: 10px;
     }
 
-    .journey-stage-image {
-        height: 100%;
-        min-height: 145px;
-        aspect-ratio: auto;
-    }
-
-    .journey-stage-image > span {
-        top: 9px;
-        left: 9px;
-        width: 32px;
-        height: 32px;
+    .journey-gallery-item figcaption {
+        padding: 28px 10px 10px;
         font-size: 11px;
-    }
-
-    .journey-stage-copy {
-        padding: 14px;
-    }
-
-    .journey-stage-copy h4 {
-        font-size: 15px;
-    }
-
-    .journey-stage-copy p {
-        font-size: 12px;
     }
 
     .journey-ending {
